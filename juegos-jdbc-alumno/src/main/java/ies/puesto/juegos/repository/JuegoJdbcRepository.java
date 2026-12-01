@@ -3,14 +3,22 @@ package ies.puesto.juegos.repository;
 import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.model.NuevoJuego;
 import ies.puesto.juegos.model.ResumenCategoria;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.List;
 import java.util.Optional;
 
 public class JuegoJdbcRepository implements JuegoRepository {
-    
+
+    private final JdbcTemplate jdbc;
+
+    public JuegoJdbcRepository(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
     @Override
     public List<Juego> listar() {
+        String sql = "SELECT id, nombre, categoria, precio_centimos, min_jugadores, max_jugadores, duracion_minutos FROM juegos";
         throw new UnsupportedOperationException("Pendiente de implementar");
     }
 
