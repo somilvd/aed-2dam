@@ -1,5 +1,7 @@
 package ies.puesto.juegos.repository.entity;
 
+import java.net.http.HttpHeaders;
+
 public class JuegoEntity {
     private long idFila;
     private String nombreFila;
@@ -10,6 +12,16 @@ public class JuegoEntity {
     private int duracionFila;
 
     public JuegoEntity() {}
+
+    public JuegoEntity(long idFila, String nombreFila, String categoriaFila, int precioFila, int minJugadoresFila, int maxJugadoresFila, int duracionFila) {
+        this.idFila = idFila;
+        this.nombreFila = nombreFila;
+        this.categoriaFila = categoriaFila;
+        this.precioFila = precioFila;
+        this.minJugadoresFila = minJugadoresFila;
+        this.maxJugadoresFila = maxJugadoresFila;
+        this.duracionFila = duracionFila;
+    }
 
     public long getIdFila() {
         return idFila;
@@ -66,4 +78,5 @@ public class JuegoEntity {
     public void setDuracionFila(int duracionFila) {
         this.duracionFila = duracionFila;
     }
+
 }
