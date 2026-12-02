@@ -1,20 +1,17 @@
 package ies.puesto.juegos.repository;
 
-import ies.puesto.juegos.controller.api.ResumenCategoriaResponse;
 import ies.puesto.juegos.mapper.JuegoEntityMapper;
 import ies.puesto.juegos.mapper.JuegoRowMapper;
 import ies.puesto.juegos.mapper.ResumenCategoriaRowMapper;
 import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.model.NuevoJuego;
 import ies.puesto.juegos.model.ResumenCategoria;
-import ies.puesto.juegos.repository.entity.JuegoEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class JuegoJdbcRepository implements JuegoRepository {
+public class JuegoJdbcRepository implements IJuegoRepository {
 
     private final JdbcTemplate jdbc;
 

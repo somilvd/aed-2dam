@@ -7,6 +7,9 @@ import ies.puesto.juegos.model.DatosJuego;
 import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.model.ResumenCategoria;
 
+import java.util.ArrayList;
+import java.util.List;
+
 
 public final class JuegoApiMapper {
     private JuegoApiMapper() {}
@@ -17,6 +20,22 @@ public final class JuegoApiMapper {
 
     public static JuegoResponse toApi(Juego juego) {
         return new JuegoResponse(juego.getIdentificador(), juego.getTitulo(), juego.getGenero(), juego.getCosteEnCentimos(), juego.getJugadoresMinimos(), juego.getJugadoresMaximos(), juego.getMinutosDePartida());
+    }
+
+    public static List<JuegoResponse> toJuegoResponse(List<Juego> juegos) {
+        List<JuegoResponse> responses = new ArrayList<>();
+        for (Juego juego : juegos) {
+             responses.add(new JuegoResponse(
+                    juego.getIdentificador(),
+                    juego.getTitulo(),
+                    juego.getGenero(),
+                    juego.getCosteEnCentimos(),
+                    juego.getJugadoresMinimos(),
+                    juego.getJugadoresMaximos(),
+                    juego.getMinutosDePartida()));
+             return responses;
+        }
+        return responses;
     }
 
     public static ResumenCategoriaResponse toApi(ResumenCategoria resumen) {

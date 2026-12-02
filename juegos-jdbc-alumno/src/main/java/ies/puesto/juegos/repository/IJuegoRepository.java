@@ -6,7 +6,7 @@ import ies.puesto.juegos.model.ResumenCategoria;
 import java.util.List;
 import java.util.Optional;
 
-public interface JuegoRepository {
+public interface IJuegoRepository {
 
     /**
      * Metedo que lista todos los juegos dentro de la base de datos
@@ -51,24 +51,24 @@ public interface JuegoRepository {
 
     /**
      * Metodo que busca juegos por precio y duracion
-     * @param desde precio
-     * @param hasta
+     * @param desde precio desde
+     * @param hasta precio hasta
      * @param maxMinutos duracion maxima del juego
-     * @return
+     * @return Lista de juegos obtenidos
      */
     List<Juego> buscarPorPrecioYDuracion(int desde, int hasta, int maxMinutos);
 
     /**
-     *
-     * @param jugadores
-     * @return
+     * Metodo que busca un juego para un grupo de jugadores
+     * @param jugadores numero de jugadores
+     * @return Lista de juegos obtenidos
      */
     List<Juego> buscarParaGrupo(int jugadores);
 
     /**
-     *
-     * @param categoria
-     * @return
+     * Metodo que busca el juego mas corto por categoria
+     * @param categoria categoria del juego
+     * @return Optional de juego si encontro uno y vacio si no
      */
     Optional<Juego> buscarMasCortoDeCategoria(String categoria);
 

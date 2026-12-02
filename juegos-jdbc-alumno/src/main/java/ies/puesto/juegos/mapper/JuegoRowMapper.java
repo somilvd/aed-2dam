@@ -3,6 +3,7 @@ package ies.puesto.juegos.mapper;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import ies.puesto.juegos.model.error.Conflicto;
 import ies.puesto.juegos.repository.entity.JuegoEntity;
 import org.springframework.jdbc.core.RowMapper;
 
@@ -10,7 +11,7 @@ import org.springframework.jdbc.core.RowMapper;
 public final class JuegoRowMapper implements RowMapper<JuegoEntity> {
 
     @Override
-    public JuegoEntity mapRow(ResultSet rs, int rowNum) throws SQLException {
+    public JuegoEntity mapRow(ResultSet rs, int rowNum) {
         try {
             return new JuegoEntity(
                     rs.getLong("id"),
@@ -21,7 +22,7 @@ public final class JuegoRowMapper implements RowMapper<JuegoEntity> {
                     rs.getInt("max_jugadores"),
                     rs.getInt("duracion_minutos"));
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new Conflicto("Error en el mapper JuegoRowMapper");
         }
     }
 }

@@ -26,18 +26,18 @@ Construye el proyecto y arranca con `mvn clean spring-boot:run`.
 | `controller.api` | `record` | `JuegoRequest` para POST y PUT, `JuegoResponse` para las respuestas individuales y de lista, y `ResumenCategoriaResponse` para la búsqueda agrupada. |
 | `mapper` | `class` | `JuegoApiMapper` convierte `JuegoRequest` en `DatosJuego` y los resultados de dominio en respuestas HTTP JSON. |
 | `service` | `interface` | `IJuegoService` define el contrato de servicio que usa el controlador. |
-| `service` | `class` | `JuegoService` implementa `IJuegoService`, coordina las operaciones y depende de `JuegoRepository`. |
+| `service` | `class` | `JuegoService` implementa `IJuegoService`, coordina las operaciones y depende de `IJuegoRepository`. |
 | `model` | `record` | `DatosJuego` lleva los datos validados para crear o editar. El ID de edición se recibe como argumento separado. |
 | `mapper` | `class` | `JuegoDominioMapper` convierte `DatosJuego` en `NuevoJuego` para el alta, o en `Juego` con el ID de la ruta para la edición. |
 | `model` | `class` | `Juego` representa un juego identificado. Completa el constructor y los getters. Los atributos deben quedar como `private final`. |
 | `model` | `record` | `NuevoJuego` representa un alta pendiente de identificar. Usa los seis nombres y tipos editables del dominio. |
 | `model` | `record` | `ResumenCategoria(String genero, long totalJuegos)` representa una proyección de lectura. |
-| `repository` | `interface` | `JuegoRepository` define las operaciones y devuelve tipos de dominio. |
+| `repository` | `interface` | `IJuegoRepository` define las operaciones y devuelve tipos de dominio. |
 | `repository` | `class` | `JuegoJdbcRepository` implementa el contrato con `JdbcTemplate`. |
 | `repository.entity` | `class` | `JuegoEntity` representa una fila SQLite. Usa atributos `private final`, constructor completo y getters. |
 | `mapper` | `class` | `JuegoRowMapper` convierte `ResultSet` en `JuegoEntity`. `JuegoEntityMapper` convierte `JuegoEntity` en `Juego`. `ResumenCategoriaRowMapper` convierte la fila agrupada en `ResumenCategoria`. |
 
-Usa `@Service/@Respository/...`. El controlador es una clase concreta que depende de `IJuegoService`. El servicio depende de la interfaz `JuegoRepository`. Mantén los paquetes de la plantilla. Como `mapper` y `repository` son paquetes distintos, ajusta la visibilidad de las clases y métodos JDBC que el repositorio utiliza. En `JuegoEntityMapper`, coordina el acceso a `toDomain` con su constructor o con una llamada estática. Mantén los tipos HTTP en el controlador y las consultas SQL en el repositorio. La interfaz del repositorio usa tipos de dominio, como `NuevoJuego` para el alta y `Juego` para devolver el registro con su identificador generado. Completa `JuegoRowMapper` y `ResumenCategoriaRowMapper` como implementaciones de `RowMapper<T>`. Ambos métodos `mapRow` reciben un `ResultSet` y un `int rowNum`.
+Usa `@Service/@Respository/...`. El controlador es una clase concreta que depende de `IJuegoService`. El servicio depende de la interfaz `IJuegoRepository`. Mantén los paquetes de la plantilla. Como `mapper` y `repository` son paquetes distintos, ajusta la visibilidad de las clases y métodos JDBC que el repositorio utiliza. En `JuegoEntityMapper`, coordina el acceso a `toDomain` con su constructor o con una llamada estática. Mantén los tipos HTTP en el controlador y las consultas SQL en el repositorio. La interfaz del repositorio usa tipos de dominio, como `NuevoJuego` para el alta y `Juego` para devolver el registro con su identificador generado. Completa `JuegoRowMapper` y `ResumenCategoriaRowMapper` como implementaciones de `RowMapper<T>`. Ambos métodos `mapRow` reciben un `ResultSet` y un `int rowNum`.
 
 ### Correspondencia de los campos
 
@@ -59,7 +59,7 @@ Los atributos de cada representación describen datos presentes. Usa `Optional<J
 
 La ruta base es `/api/v1/juegos`. Todas las rutas de las tablas son relativas a esa base.
 
-| HTTP | Método de `JuegoRepository` | Respuesta |
+| HTTP | Método de `IJuegoRepository` | Respuesta |
 |---|---|---|
 | `GET` en la raíz | `List<Juego> listar()` | `200` con un array ordenado por ID ascendente. |
 | `GET /{id}` | `Optional<Juego> buscarPorId(long id)` | `200` con el juego o `404`. |
@@ -144,5 +144,5 @@ El CRUD suma **2,50 puntos**, las búsquedas **5,00 puntos** y los casos transve
 | Capa | Puntos | Qué se revisa |
 |---|---:|---|
 | Persistencia | 0,50 | Realiza la conexión a la bbdd y resuelve las resuelve con SQL. |
-| Servicio y dominio | 0,25 | `JuegoService` implementa `IJuegoService`, usa `JuegoRepository` y mantiene los modelos y los retornos de dominio. |
+| Servicio y dominio | 0,25 | `JuegoService` implementa `IJuegoService`, usa `IJuegoRepository` y mantiene los modelos y los retornos de dominio. |
 | API REST | 0,25 | El controlador concreto consume `IJuegoService` y usa DTO de la API para la entrada y la salida. |
