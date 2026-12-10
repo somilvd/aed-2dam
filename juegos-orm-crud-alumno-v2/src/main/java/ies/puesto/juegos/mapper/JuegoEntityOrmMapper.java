@@ -5,6 +5,9 @@ import ies.puesto.juegos.entity.JuegoEntityOrm;
 import ies.puesto.juegos.model.DatosJuego;
 import ies.puesto.juegos.model.Juego;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public final class JuegoEntityOrmMapper {
     private JuegoEntityOrmMapper() {
     }
@@ -14,6 +17,15 @@ public final class JuegoEntityOrmMapper {
     }
 
     public static JuegoEntityOrm toEntity(DatosJuego datos){
-        return new JuegoEntityOrm(0, datos.nombreSolicitado(), datos.categoriaSolicitada(), datos.precioSolicitado(), datos.minJugadoresSolicitado(), datos.maxJugadoresSolicitado(), datos.precioSolicitado());
+        return new JuegoEntityOrm(0, datos.nombreSolicitado(), datos.categoriaSolicitada(), datos.precioSolicitado(), datos.minJugadoresSolicitado(), datos.maxJugadoresSolicitado(), datos.duracionSolicitada());
+    }
+
+    public static List<Juego> toJuegos(List<JuegoEntityOrm> listJuegoEntityOrm) {
+        List<Juego> juegos = new ArrayList<>();
+        for (JuegoEntityOrm juegoEntityOrm : listJuegoEntityOrm) {
+            juegos.add(toDomain(juegoEntityOrm));
+            return juegos;
+        }
+        return juegos;
     }
 }

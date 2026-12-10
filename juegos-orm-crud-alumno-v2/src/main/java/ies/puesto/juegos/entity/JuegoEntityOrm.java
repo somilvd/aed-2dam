@@ -9,7 +9,7 @@ public class JuegoEntityOrm {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
-    private Long idFila;
+    private long idFila;
 
     @Column(name = "nombre")
     private String nombreFila;
@@ -74,5 +74,9 @@ public class JuegoEntityOrm {
 
     public int getDuracionFila() {
         return duracionFila;
+    }
+
+    public void setIdFila(long idFila) {
+        this.idFila = idFila;
     }
 }

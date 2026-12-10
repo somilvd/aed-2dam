@@ -71,7 +71,13 @@ public class JuegoJdbcController {
     public ResponseEntity<?> actualizar(
             @PathVariable("id") long id,
             @RequestBody JuegoRequest request) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        DatosJuego datosJuego = JuegoApiMapper.toDomain(request);
+        Optional<Juego> juegoOptional = juegoService.actualizar(id, datosJuego);
+        if (juegoOptional.isEmpty()) {
+            return ResponseEntity.of(Optional.empty());
+        }
+        JuegoResponse juegoResponse = JuegoApiMapper.toApi(juegoOptional.get());
+        return ResponseEntity.of(Optional.of(juegoResponse));
     }
 
     @DeleteMapping("/{id}")
@@ -85,7 +91,7 @@ public class JuegoJdbcController {
 
     @GetMapping("/busquedas/nombre")
     public List<JuegoResponse> buscarPorNombre(@RequestParam("texto") String texto) {
-        List<Juego> listJuevos = juegoService.buscarPorNombre(texto);
+        List<Juego> listJuegos = juegoService.buscarPorNombre(texto);
         return juegoService.buscarPorNombre(texto).stream().map(JuegoApiMapper::toApi).toList();
     }
 
@@ -93,7 +99,8 @@ public class JuegoJdbcController {
     public List<JuegoResponse> buscarPorCategoriaYDuracion(
             @RequestParam("categoria") String categoria,
             @RequestParam("maxMinutos") int maxMinutos) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        List<Juego> juegos = juegoService.buscarPorCategoriaYDuracion(categoria, maxMinutos);
+        return JuegoApiMapper.toJuegoResponses(juegos);
     }
 
     @GetMapping("/busquedas/mas-barato-para-grupo")
