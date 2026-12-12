@@ -38,6 +38,15 @@ public final class JuegoApiMapper {
         return responses;
     }
 
+    public static List<ResumenCategoriaResponse> toResumenCategoria(List<ResumenCategoria> resumenCategorias) {
+        List<ResumenCategoriaResponse> responses = new ArrayList<>();
+        for (ResumenCategoria resumenCategoria : resumenCategorias) {
+            responses.add(new ResumenCategoriaResponse(resumenCategoria.genero(), resumenCategoria.totalJuegos()));
+            return responses;
+        }
+        return responses;
+    }
+
     public static ResumenCategoriaResponse toApi(ResumenCategoria resumen) {
         return new ResumenCategoriaResponse(resumen.genero(), resumen.totalJuegos());
     }

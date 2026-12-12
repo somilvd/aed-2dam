@@ -6,11 +6,16 @@ import ies.puesto.juegos.mapper.ResumenCategoriaRowMapper;
 import ies.puesto.juegos.model.Juego;
 import ies.puesto.juegos.model.NuevoJuego;
 import ies.puesto.juegos.model.ResumenCategoria;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicLong;
 
+@Repository
+@Qualifier("juegoRepositoryJdbc")
 public class JuegoJdbcRepository implements IJuegoRepository {
 
     private final JdbcTemplate jdbc;
@@ -60,7 +65,7 @@ public class JuegoJdbcRepository implements IJuegoRepository {
     public boolean actualizar(Juego juego) {
         String sql = "UPDATE juegos SET nombre = ?, categoria = ?, precio_centimos = ?, min_jugadores = ?, max_jugadores = ?, duracion_minutos = ? WHERE id = ?";
 
-        int filas = jdbc.update(
+        int filas = jdbc.update(sql,
                 juego.getTitulo(),
                 juego.getGenero(),
                 juego.getCosteEnCentimos(),

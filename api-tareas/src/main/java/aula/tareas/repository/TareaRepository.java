@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.concurrent.atomic.AtomicLong;
 
-@Repository()
+@Repository
 public class TareaRepository implements ITareaRepository{
     private final AtomicLong secuencia = new AtomicLong();
     private final ConcurrentSkipListMap<Long, TareaRequest> tareas = new ConcurrentSkipListMap<>();

@@ -17,7 +17,7 @@ public class JuegoService implements IJuegoService {
 
     private final IJuegoRepository repository;
 
-    public JuegoService (IJuegoRepository repository){
+    public JuegoService (@Qualifier("juegoRepositoryJdbc") IJuegoRepository repository){
         this.repository = repository;
     }
 

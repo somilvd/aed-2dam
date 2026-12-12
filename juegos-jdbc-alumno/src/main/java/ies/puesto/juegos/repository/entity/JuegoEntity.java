@@ -1,6 +1,5 @@
 package ies.puesto.juegos.repository.entity;
 
-import java.net.http.HttpHeaders;
 
 public class JuegoEntity {
     private long idFila;
