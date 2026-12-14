@@ -5,6 +5,7 @@ import ies.puesto.talleres.mapper.TallerEntityMapper;
 import ies.puesto.talleres.model.DatosTaller;
 import ies.puesto.talleres.model.Taller;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,7 +24,7 @@ public class TallerJpaRepository implements ITallerRepository {
 
     @Override
     public List<Taller> listar() {
-        List<TallerEntity> entities = entidades.findAll();
+        List<TallerEntity> entities = entidades.findAll(Sort.by(Sort.Direction.ASC, "id"));
         return TallerEntityMapper.toTalleres(entities);
     }
 

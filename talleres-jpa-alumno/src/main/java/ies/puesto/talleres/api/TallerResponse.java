@@ -1,5 +1,7 @@
 package ies.puesto.talleres.api;
 
+import jakarta.validation.constraints.AssertTrue;
+
 public record TallerResponse(
         long id,
         String nombre,

@@ -40,7 +40,7 @@ class TallerJpaControllerTest {
     @Autowired
     private ObjectMapper json;
 
-    @MockitoBean
+    @MockitoBean(name = "tallerJpaService")
     private ITallerService service;
 
     @Test
