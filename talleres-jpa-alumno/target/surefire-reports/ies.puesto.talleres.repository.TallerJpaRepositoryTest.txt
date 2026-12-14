@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: ies.puesto.talleres.repository.TallerJpaRepositoryTest
+-------------------------------------------------------------------------------
+Tests run: 12, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.945 s <<< FAILURE! -- in ies.puesto.talleres.repository.TallerJpaRepositoryTest
+ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeBuscarFragmentosLiteralesConMayusculasYTildes -- Time elapsed: 0.024 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting empty but was: [ies.puesto.talleres.model.Taller@4d6a32d4,
+    ies.puesto.talleres.model.Taller@388555bd,
+    ies.puesto.talleres.model.Taller@c377641,
+    ies.puesto.talleres.model.Taller@6f7a7030]
+	at ies.puesto.talleres.repository.TallerJpaRepositoryTest.debeBuscarFragmentosLiteralesConMayusculasYTildes(TallerJpaRepositoryTest.java:125)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+

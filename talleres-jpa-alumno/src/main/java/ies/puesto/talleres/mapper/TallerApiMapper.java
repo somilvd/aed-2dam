@@ -5,6 +5,9 @@ import ies.puesto.talleres.api.TallerResponse;
 import ies.puesto.talleres.model.DatosTaller;
 import ies.puesto.talleres.model.Taller;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public final class TallerApiMapper {
     private TallerApiMapper() {
     }
@@ -26,5 +29,13 @@ public final class TallerApiMapper {
                 taller.getParticipantesMinimos(),
                 taller.getParticipantesMaximos(),
                 taller.getMinutosDeSesion());
+    }
+
+    public static List<TallerResponse> toTalleresResponse(List<Taller> talleres) {
+        List<TallerResponse> tallerResponses = new ArrayList<>();
+        for (Taller taller : talleres) {
+            tallerResponses.add(TallerApiMapper.toApi(taller));
+        }
+        return tallerResponses;
     }
 }

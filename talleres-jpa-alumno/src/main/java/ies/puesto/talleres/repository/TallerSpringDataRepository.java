@@ -17,7 +17,7 @@ import java.util.List;
 
 public interface TallerSpringDataRepository extends JpaRepository<TallerEntity, Long> {
 
-    @Query("SELECT t FROM TallerEntity t WHERE LOCATE(:texto, t.nombre) > 0 ORDER BY t.id ASC")
+    @Query("SELECT t FROM TallerEntity t WHERE LOCATE(LOWER(:texto), LOWER(t.nombre)) > 0 ORDER BY t.id ASC")
     List<TallerEntity> buscarPorNombreLiteral(@Param("texto") String texto);
 
     @Query("SELECT t FROM TallerEntity t WHERE t.categoria = :categoria AND t.duracionMinutos <= :maxMinutos ORDER BY t.duracionMinutos ASC, t.id ASC")
